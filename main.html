@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Gastronomías del Mundo — Guía para Turistas</title>
+    <link rel="stylesheet" href="stylee.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo"> Top 10 Gastronomías del Mundo</h1>
+            <nav class="nav">
+                <a href="#intro" class="nav-link" onclick="showIntro()">Inicio</a>
+                <a href="#busqueda" class="nav-link" onclick="showSection('busqueda'); return false;">Buscador</a>
+                <a href="#top10" class="nav-link" onclick="showSection('top10'); return false;">Top 10</a>
+                <a href="#videos" class="nav-link" onclick="showSection('videos'); return false;">Videos</a>
+                <a href="#guia" class="nav-link" onclick="showSection('guia'); return false;">Guía</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sección Intro -->
+    <section id="intro" class="intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-decoration">🍽️</div>
+                <h2 class="intro-title">Descubre las Mejores Gastronomías del Mundo</h2>
+                <p class="intro-text">
+                    Esta guía describe las 10 mejores gastronomías del mundo según criterios internacionales. 
+                    Está orientada a turistas interesados en la cultura culinaria de cada país. Para cada destino 
+                    se presenta una breve introducción de su cocina, los platos representativos, su historia, 
+                    ciudades donde disfrutar la gastronomía local, restaurantes recomendados y opciones de alojamiento.
+                </p>
+                <div class="intro-buttons">
+                    <button class="btn-primary btn-nav" onclick="showSection('busqueda')">
+                        🔍 Buscador Rápido
+                    </button>
+                    <button class="btn-primary btn-nav" onclick="showSection('top10')">
+                        🏆 Top 10 Gastronomías
+                    </button>
+                    <button class="btn-primary btn-nav" onclick="showSection('videos')">
+                        📺 Videos
+                    </button>
+                    <button class="btn-primary btn-nav" onclick="showSection('guia')">
+                        📖 Guía Turística
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Buscador Rápido -->
+    <section id="busqueda" class="content-section hidden">
+        <div class="container">
+            <div class="section-header">
+                <button class="btn-back" onclick="hideSection('busqueda')">← Volver</button>
+                <h2 class="section-title">🔍 Buscador Rápido - Acceso a Toda la Información</h2>
+                <p class="section-subtitle">Busca y explora toda la información gastronómica de forma rápida</p>
+            </div>
+            
+            <div class="search-section">
+                <div class="search-toolbar">
+                    <div class="search-box-large">
+                        <input type="text" id="searchInput" placeholder="Buscar por país, platillo, ciudad, restaurante o hotel..." 
+                               aria-label="Buscar">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <div class="filters-large">
+                        <select id="searchMode" aria-label="Modo de búsqueda">
+                            <option value="info">🍽️ Ver información gastronómica</option>
+                            <option value="hoteles">🏨 Ver hoteles</option>
+                        </select>
+                        <select id="continentFilter" aria-label="Filtrar por continente">
+                            <option value="">🌍 Todos los continentes</option>
+                            <option value="Europa">🇪🇺 Europa</option>
+                            <option value="Asia">🇦🇸 Asia</option>
+                            <option value="América">🇲🇽 América</option>
+                        </select>
+                        <select id="typeFilter" aria-label="Filtrar por tipo de cocina">
+                            <option value=""> Todos los tipos</option>
+                            <option value="mediterranea"> Mediterránea</option>
+                            <option value="asiatica"> Asiática</option>
+                            <option value="latina"> Latina</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="searchResults" class="search-results">
+                    <!-- Resultados de búsqueda generados dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main: Top 10 -->
+    <section id="top10" class="content-section hidden">
+        <div class="container">
+            <div class="section-header">
+                <button class="btn-back" onclick="hideSection('top10')">← Volver</button>
+                <h2 class="section-title">🏆 Las 10 Mejores Gastronomías del Mundo</h2>
+                <p class="section-subtitle">Explora las mejores cocinas del mundo según rankings internacionales</p>
+            </div>
+            <div id="countriesGrid" class="countries-grid">
+                <!-- Contenido generado dinámicamente por JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Videos -->
+    <section id="videos" class="content-section hidden">
+        <div class="container">
+            <div class="section-header">
+                <button class="btn-back" onclick="hideSection('videos')">← Volver</button>
+                <h2 class="section-title">📺 Videos y Reseñas Gastronómicas</h2>
+                <p class="section-subtitle">Descubre videos sobre las mejores gastronomías del mundo</p>
+            </div>
+            <div class="videos-grid" id="videosGrid">
+                <!-- Videos generados dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Guía Turística -->
+    <section id="guia" class="content-section hidden">
+        <div class="container">
+            <div class="section-header">
+                <button class="btn-back" onclick="hideSection('guia')">← Volver</button>
+                <h2 class="section-title">📖 Guía Turística</h2>
+                <p class="section-subtitle">Consejos y recomendaciones para tu viaje gastronómico</p>
+            </div>
+            <div class="guia-content">
+                <div class="tips-card">
+                    <div class="card-icon">💡</div>
+                    <h3>Consejos para Viajeros</h3>
+                    <ul>
+                        <li>Visita los mercados locales para conocer ingredientes frescos y auténticos</li>
+                        <li>Prueba la comida callejera, donde encontrarás sabores tradicionales</li>
+                        <li>Investiga festivales gastronómicos locales durante tu visita</li>
+                        <li>Reserva con anticipación en restaurantes de alta cocina</li>
+                        <li>Respeta las costumbres culinarias locales y horarios de comida</li>
+                        <li>Considera tours gastronómicos guiados para una experiencia completa</li>
+                    </ul>
+                </div>
+                <div class="tips-card">
+                    <div class="card-icon">🗺️</div>
+                    <h3>Destinos Recomendados</h3>
+                    <p>
+                        Cada país en nuestro Top 10 ofrece ciudades únicas para explorar su gastronomía. 
+                        Desde las capitales históricas hasta pueblos costeros, cada destino tiene su propio 
+                        carácter culinario. Consulta la información detallada de cada país para descubrir 
+                        restaurantes, hoteles y experiencias gastronómicas inolvidables.
+                    </p>
+                </div>
+                <div class="tips-card" style="grid-column: 1 / -1;">
+                    <div class="card-icon">🏨</div>
+                    <h3>Hoteles por país</h3>
+                    <div id="hotelsGuide" class="hotels-guide-grid">
+                        <!-- Hoteles por país generados dinámicamente -->
+                    </div>
+                </div>
+                <div class="tips-card" style="grid-column: 1 / -1;">
+                    <div class="card-icon">🏙️</div>
+                    <h3>Ciudades destacadas y recomendaciones</h3>
+                    <div id="citiesGuide" class="cities-guide-grid">
+                        <!-- Ciudades destacadas generadas dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Top 10 Gastronomías</h3>
+                    <p>Guía turística completa sobre las mejores gastronomías del mundo.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Para más información sobre destinos gastronómicos, contáctanos.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Lopez Lopez Eduardo Samuel 5IM6.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para detalles -->
+    <div id="modal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Cerrar modal">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Botón Volver Arriba -->
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">↑</button>
+
+    <script src="srcriptss.js"></script>
+</body>
+</html>
+
